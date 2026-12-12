@@ -1,0 +1,7 @@
+<%@ include file="header.jspf" %>
+<h1>Your connections</h1><p>Contact details unlock when the receiver accepts a request.</p>
+<h2>Received requests</h2><div class="grid"><c:forEach items="${incoming}" var="item"><article class="panel"><h3><c:out value="${item.sender.fullName}"/></h3><p><c:out value="${item.status}"/></p>
+<c:if test="${item.status == 'PENDING'}"><div class="actions"><form method="post" action="<c:url value='/connections/${item.id}/accept'/>"><input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"><button>Accept</button></form><form method="post" action="<c:url value='/connections/${item.id}/reject'/>"><input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"><button class="danger">Reject</button></form></div></c:if>
+<c:if test="${item.status == 'ACCEPTED'}"><a href="<c:url value='/connections/contact/${item.sender.id}'/>">View contact</a></c:if></article></c:forEach></div><c:if test="${empty incoming}"><p>No received requests.</p></c:if>
+<h2>Sent requests</h2><div class="grid"><c:forEach items="${outgoing}" var="item"><article class="panel"><h3><c:out value="${item.receiver.fullName}"/></h3><p><c:out value="${item.status}"/></p><c:if test="${item.status == 'ACCEPTED'}"><a href="<c:url value='/connections/contact/${item.receiver.id}'/>">View contact</a></c:if></article></c:forEach></div><c:if test="${empty outgoing}"><p>No sent requests. Explore <a href="<c:url value='/roommates'/>">roommates</a> to connect.</p></c:if>
+<%@ include file="footer.jspf" %>
